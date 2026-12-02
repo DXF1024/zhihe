@@ -1,0 +1,8 @@
+/* Permission reader additions; layout, typography and themes come from Quartz. */
+.kb-properties{margin:1rem 0 1.5rem;padding:.8rem 1rem;border:1px solid var(--lightgray);border-radius:10px;font-size:.9rem}
+.kb-property{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.25rem 0;overflow-wrap:anywhere}
+.kb-property>span:first-child{color:var(--gray)}
+article{overflow-wrap:anywhere}article img{max-width:100%}article pre{overflow-x:auto}article table{display:block;overflow-x:auto}
+.toc-content a{display:block;padding:.2rem 0}.toc-content .depth-2{padding-left:.8rem}.toc-content .depth-3{padding-left:1.6rem}
+.backlinks{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--lightgray)}
+@media(max-width:600px){.kb-property{grid-template-columns:5rem 1fr;gap:.5rem}}

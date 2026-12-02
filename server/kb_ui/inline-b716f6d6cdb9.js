@@ -1,0 +1,1 @@
+const fetchData={then(resolve,reject){return fetch('/kb/static/contentIndex.json',{cache:'no-store',credentials:'same-origin'}).then(r=>{if(!r.ok)throw Error('请重新登录或检查资料权限');return r.json()}).then(resolve,reject)}};window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

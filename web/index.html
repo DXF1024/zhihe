@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("tea-theme")==="dark"?"dark":"light"}catch{}</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知合 · AI 私域知识中枢</title>
+<meta name="description" content="知合——AI 驱动的私域社区知识库与智能撮合平台。">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./auth.css">
+<link rel="stylesheet" href="./legal.css">
+<style>
+  /* 撮合结果数量不定，用 auto-fit 让单张卡片也能撑满一行 */
+  .match-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .mcard .score { font-size: 26px; line-height: 1.1; letter-spacing: 0; min-width: 54px; white-space: nowrap; }
+  .mcard .score small { font-size: 10px; margin-top: 3px; }
+  /* 原样式给每个按钮都加了 margin-left:auto，两个按钮会平分空白 */
+  .mcard-foot .btn:first-child { margin-left: 0; }
+
+  /* 战报：发布前核对清单，放在正文和工具栏之间 */
+  .report-grid .btn-block { width: 100%; justify-content: center; }
+  .tone-list .tone { align-items: flex-start; }
+  .tone-list .tone b { display: block; font-size: 12.5px; font-weight: 650; line-height: 1.5; }
+  .tone-list .tone span { display: block; font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 2px; }
+
+  .rp-check { border-top: 1px solid var(--line); padding: 16px 24px 18px; background: var(--surface-2); }
+  .rp-check-hd { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 650; letter-spacing: .04em; color: var(--ink-2); margin-bottom: 10px; }
+  .rp-check-hd .ic { width: 13px; height: 13px; color: var(--accent); }
+  .rp-check-hd span { margin-left: auto; font-weight: 400; }
+  .rp-check-bd { max-height: 190px; overflow-y: auto; padding-right: 4px; }
+  .rp-note { position: relative; padding-left: 12px; font-size: 11.5px; line-height: 1.75; color: var(--muted); margin: 5px 0; }
+  .rp-note::before { content: ""; position: absolute; left: 0; top: .72em; width: 3px; height: 3px; border-radius: 50%; background: var(--warn, #c8863c); }
+  .rp-quote { font-family: var(--serif); font-size: 12.5px; line-height: 1.8; color: var(--ink-2); margin: 7px 0; }
+  .article ol { margin: 10px 0 10px 18px; padding: 0; }
+  .article ol li { font-size: 14px; line-height: 1.95; color: var(--ink-2); margin: 7px 0; }
+  .article h3, .article h4, .article h5 {
+    font-family: var(--serif); font-size: 15px; font-weight: 600;
+    color: var(--ink); margin: 22px 0 8px; line-height: 1.6;
+  }
+  .article h4, .article h5 { font-size: 14px; }
+  .article code { font-family: var(--mono); font-size: 12.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px; }
+  .article hr { border: 0; border-top: 1px solid var(--line); margin: 22px 0; }
+
+  @media (max-width: 1080px) {
+    .report-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="auth-screen" class="auth-screen" hidden></div>
+<div class="app" id="app-shell">
+  <aside class="sidebar" id="sidebar"></aside>
+  <div class="main">
+    <header class="topbar" id="topbar"></header>
+    <main class="page" id="page"></main>
+  </div>
+</div>
+<div class="scrim" id="scrim" onclick="toggleSidebar(false)"></div>
+<div id="overlays"></div>
+<div id="palette-root"></div>
+<div class="toasts" id="toasts"></div>
+<script src="./vendor/qrcode.min.js"></script>
+<script src="./card-core.js"></script>
+<script src="./legal.js"></script>
+<!-- app-bundle:start -->
+<script defer src="./assets/core.2d3f874e55ce.js"></script>
+<script defer src="./assets/auth.29057835f6b3.js"></script>
+<script defer src="./assets/layout.80209c0dd41b.js"></script>
+<script defer src="./assets/notifications.c2ee02f60183.js"></script>
+<script defer src="./assets/community.a79ea35b1b27.js"></script>
+<script type="application/json" data-admin-src="./assets/ingest.90a85a367ac3.js"></script>
+<script defer src="./assets/profile.771bb7c77097.js"></script>
+<script type="application/json" data-admin-src="./assets/report.cc53d31e72f9.js"></script>
+<script defer src="./assets/knowledge.2128863f5df7.js"></script>
+<script type="application/json" data-admin-src="./assets/checkin.9d1a368d03e9.js"></script>
+<script defer src="./assets/life-editor.bfd3db3bb983.js"></script>
+<script defer src="./assets/navigation.60bdd751f37d.js"></script>
+<script defer src="./assets/dialogs.f50d7d7eed26.js"></script>
+<script defer src="./assets/palette.3e77b16e7663.js"></script>
+<script defer src="./assets/announcements.bab31b6de7c4.js"></script>
+<script defer src="./assets/boot.d1b3f0e7d508.js"></script>
+<!-- app-bundle:end -->
+</body>
+</html>

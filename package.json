@@ -1,0 +1,13 @@
+{
+  "name": "zhihe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A self-hosted community knowledge base and member collaboration platform.",
+  "license": "MIT",
+  "scripts": {
+    "build:web": "node _tools/build_web.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

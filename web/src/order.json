@@ -1,0 +1,18 @@
+[
+  "core",
+  "auth",
+  "layout",
+  "notifications",
+  "community",
+  "ingest",
+  "profile",
+  "report",
+  "knowledge",
+  "checkin",
+  "life-editor",
+  "navigation",
+  "dialogs",
+  "palette",
+  "announcements",
+  "boot"
+]

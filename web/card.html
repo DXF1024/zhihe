@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知合 · 数字名片</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('tea-theme') || 'light');</script>
+<link rel="stylesheet" href="./style.css">
+<style>
+  /* 只放独立页的骨架样式；名片本体（.dcard/.dc-*）在 style.css，社区页弹层共用 */
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:26px 18px 64px}
+  .card-top{width:min(880px,100%);display:flex;align-items:center;gap:11px;margin-bottom:22px}
+  .card-top .mark{width:30px;height:30px;border-radius:9px;background:var(--brand);color:var(--on-brand);display:flex;align-items:center;justify-content:center}
+  .card-top .mark svg{width:19px;height:19px}
+  .card-top .t{font-size:13px;font-weight:650}
+  .card-top .s{font-size:9.5px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+  .card-top .back{margin-left:auto}
+  .card-stage{width:min(460px,100%)}
+  .dc-actions{width:min(460px,100%);display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}
+  .dc-actions .btn{flex:1;min-width:120px}
+  .dc-note{width:min(460px,100%);font-size:10px;color:var(--faint);text-align:center;line-height:1.7;margin-top:14px}
+  .dc-empty{width:min(460px,100%);padding:70px 24px;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.9}
+  .dc-status{font-size:10.5px;color:var(--muted);text-align:center;min-height:16px;margin-top:10px}
+  @media(max-width:520px){
+    body{padding:18px 12px 48px}
+    .dc-body{padding:0 20px 20px}
+    .dc-name{font-size:26px}
+    .card-top .s{display:none}
+  }
+</style>
+</head>
+<body>
+  <header class="card-top">
+    <div class="mark"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="7.5" y="11.5" width="17" height="17" rx="4" transform="rotate(45 16 20)"/><rect x="15.5" y="11.5" width="17" height="17" rx="4" transform="rotate(45 24 20)"/></g><circle cx="20" cy="20" r="2.1" fill="currentColor"/></svg></div>
+    <div><div class="t">数字名片</div><div class="s">ZHIHE · AI KNOWLEDGE HUB</div></div>
+    <a class="btn btn-ghost btn-sm back" href="./">返回社区</a>
+  </header>
+
+  <div id="card-root" class="card-stage">
+    <div class="dc-empty">正在读取名片…</div>
+  </div>
+
+  <div class="dc-actions" id="card-actions" hidden>
+    <button class="btn btn-primary" id="btn-png">下载图片</button>
+    <button class="btn btn-ghost" id="btn-copy">复制链接</button>
+    <a class="btn btn-ghost" id="btn-profile" href="./">我的档案</a>
+  </div>
+  <div class="dc-note">这张名片只在登录后可见。转发给成员后，对方也需要登录社区才能打开。</div>
+  <div class="dc-status" id="card-status"></div>
+
+<script src="./vendor/qrcode.min.js"></script>
+<script src="./card-core.js"></script>
+<script src="./card.js"></script>
+</body>
+</html>

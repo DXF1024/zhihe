@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>活动签到 · 知合</title>
+<link rel="stylesheet" href="/legal.css">
+<script src="/legal.js"></script>
+<style>
+:root{--green:#1f6f5c;--ink:#1c2b27;--muted:#6b7f79;--line:#dbe6e1;--bg:#f5f7f2;--bad:#b23a3a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#e7efe8 0%,var(--bg) 60%);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.card{width:100%;max-width:420px;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 45px rgba(28,43,39,.10);padding:30px 26px 26px;text-align:center}
+.brand{font-size:13px;letter-spacing:.14em;color:var(--muted);margin-bottom:18px}
+.brand b{color:var(--green)}
+h1{font-size:21px;line-height:1.45;margin:0 0 6px}
+.date{color:var(--muted);font-size:13px;margin-bottom:24px;min-height:18px}
+.state{margin:6px 0 20px;font-size:15px;line-height:1.7;color:var(--muted)}
+.ipt{width:100%;height:52px;border:1px solid var(--line);border-radius:14px;padding:0 16px;font-size:17px;outline:none;background:#fbfcfb;text-align:center}
+.ipt:focus{border-color:var(--green);background:#fff}
+.big{display:inline-flex;align-items:center;justify-content:center;width:100%;height:52px;border:0;border-radius:14px;background:var(--green);color:#fff;font-size:17px;font-weight:600;cursor:pointer;margin-top:14px}
+.big:disabled{opacity:.55}
+.big.ghost{background:#fff;color:var(--green);border:1px solid var(--green);margin-top:16px}
+.ok{width:64px;height:64px;border-radius:50%;margin:2px auto 16px;background:#e8f4ee;color:var(--green);font-size:30px;line-height:64px}
+.err{color:var(--bad)}
+.tip{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.8}
+.spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--green);border-radius:50%;margin:6px auto 14px;animation:r .9s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main class="card" id="app">
+  <div class="brand">知合 · <b>活动签到</b></div>
+  <div class="spin"></div>
+  <div class="state">正在读取签到信息…</div>
+</main>
+<script>
+const app = document.getElementById('app');
+const token = decodeURIComponent((location.pathname.split('/checkin/')[1] || '').split('/')[0] || '');
+const esc = s => String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+async function api(path, opt) {
+  const r = await fetch(path, Object.assign({credentials:'same-origin'}, opt || {}));
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(data.detail || ('HTTP ' + r.status)); e.status = r.status; throw e; }
+  return data;
+}
+function shell(html) { app.innerHTML = '<div class="brand">知合 · <b>活动签到</b></div>' + html; }
+function render(info) {
+  const title = esc(info.event_title || '活动');
+  const date = esc(info.event_date || '');
+  if (info.status === 'closed') {
+    shell(`<h1>${title}</h1><div class="date">${date}</div>
+      <div class="state">这场活动的签到已经关闭。</div>`);
+    return;
+  }
+  shell(`<h1>${title}</h1><div class="date">${date}</div>
+    <div class="state">请输入你的姓名完成签到</div>
+    <input class="ipt" id="ck-name" maxlength="20" placeholder="你的姓名" autocomplete="name" autofocus>
+    ${ZhiheLegal.markup('checkin-legal','go')}
+    <button class="big" id="go" disabled>签到</button>
+    <div class="tip">本页收集姓名、活动签到信息及必要的安全和协议确认记录，用于活动管理与安全保障。</div>`);
+  const input = document.getElementById('ck-name');
+  const btn = document.getElementById('go');
+  let busy = false;
+  const submit = async () => {
+    if (busy) return;
+    let agreement;
+    try { agreement = ZhiheLegal.payload('checkin-legal'); } catch(e) { app.querySelector('.state').textContent = e.message; return; }
+    const name = (input.value || '').trim();
+    if (!name) { input.focus(); input.style.borderColor = 'var(--bad)'; return; }
+    busy = true; btn.disabled = true; btn.textContent = '提交中…';
+    try {
+      const d = await api('/api/checkin/name', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, name, ...agreement })
+      });
+      shell(`<h1>${title}</h1><div class="date">${date}</div>
+        <div class="ok">✓</div>
+        <div class="state"><b style="color:var(--ink)">${esc(d.name)}</b>，${d.already ? '你已经签到过了' : '签到成功'}<br>
+        <span style="font-size:13px">${esc(d.checked_at || '')}</span></div>
+        <div class="tip">如姓名填错，请联系现场工作人员修改。</div>`);
+    } catch (e) {
+      busy = false; btn.disabled = false; btn.textContent = '签到';
+      const box = app.querySelector('.state');
+      if (e.status === 409) { render(Object.assign({}, info, { status: 'closed' })); return; }
+      if (box) box.innerHTML = '<span class="err">' + esc(e.message) + '</span>';
+    }
+  };
+  btn.addEventListener('click', submit);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  input.addEventListener('input', () => { input.style.borderColor = ''; });
+}
+(async () => {
+  if (!token) { shell('<h1>签到链接无效</h1>'); return; }
+  try {
+    await ZhiheLegal.load();
+    render(await api('/api/checkin/token/' + encodeURIComponent(token)));
+  } catch (e) {
+    shell(`<h1>签到链接无效</h1><div class="state err">${esc(e.message)}</div>
+      <div class="tip">请重新扫现场屏幕上的二维码。</div>`);
+  }
+})();
+</script>
+</body>
+</html>

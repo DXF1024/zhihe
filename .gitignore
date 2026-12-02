@@ -1,0 +1,27 @@
+# Local instances and credentials
+.env
+.env.*
+!.env.example
+/server/data/
+/vault/
+/content/
+/public/
+/public.old/
+/public.next/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.bak
+*.pem
+*.key
+/backups/
+.venv/
+.conda/
+node_modules/
+__pycache__/
+.pytest_cache/
+.coverage
+.DS_Store
+/_tools/.build-meta.json
+/quartz/quartz/.quartz-cache/
